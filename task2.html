@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dataset Sample with Graphs</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            padding: 20px;
+        }
+        .data-card {
+            background: white;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            overflow-x: auto;
+            max-width: fit-content; /* Ensure the card doesn't stretch too wide */
+        }
+        .info-header {
+            padding: 15px;
+            font-size: 1.1em;
+            color: #495057;
+            border-bottom: 1px solid #dee2e6;
+            font-weight: bold;
+        }
+        table {
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px 15px;
+            text-align: left;
+            border-right: 1px solid #dee2e6;
+            border-bottom: 1px solid #dee2e6;
+            white-space: nowrap;
+        }
+        th {
+            background-color: #e9ecef;
+            color: #333;
+            font-size: 0.85em;
+            font-weight: bold;
+            border-top: 1px solid #dee2e6;
+            text-transform: capitalize;
+        }
+        th:last-child, td:last-child {
+            border-right: none;
+        }
+
+        /* Styling for the graph cells */
+        .chart-cell {
+            padding-top: 5px;
+            padding-bottom: 5px;
+        }
+        .annual-income-chart-container {
+            height: 60px; /* Chart height */
+            width: 100%;
+            display: flex;
+            align-items: flex-end; /* Bars start from the bottom */
+            justify-content: space-between;
+            margin-top: 5px;
+            margin-bottom: 5px;
+        }
+        .income-bar {
+            width: 10%; /* Width of each bar */
+            background-color: #007bff; /* Blue color matching the image */
+            margin: 0 1%;
+            border-radius: 1px 1px 0 0;
+            opacity: 0.85;
+            transition: height 0.3s;
+        }
+        .income-label {
+            font-size: 0.7em;
+            color: #6c757d;
+            text-align: center;
+        }
+        .income-range {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8em;
+            color: #495057;
+            padding: 0 5px;
+        }
+
+        /* Specific styles for Gender Stats */
+        .gender-stats {
+            line-height: 1.5;
+            font-size: 0.9em;
+        }
+        .gender-stats strong {
+            float: right;
+            font-weight: normal;
+        }
+        .bar-placeholder {
+            width: 100%;
+            height: 20px;
+            background-color: #007bff;
+            border-radius: 2px;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="data-card">
+    <div class="info-header">
+        About this file
+        <p style="font-size: 0.8em; margin-top: 5px; color: #6c757d; font-weight: normal;">
+            This file contains the basic information (ID, age, gender, income, spending score) about the customers
+        </p>
+    </div>
+    
+    <table>
+        <thead>
+            <tr>
+                <th><i style="font-style: normal; margin-right: 5px;">∞</i> CustomerID <span style="float: right;">☰</span></th>
+                <th><i style="font-style: normal; margin-right: 5px;">∆</i> Gender <span style="float: right;">☰</span></th>
+                <th><i style="font-style: normal; margin-right: 5px;">#</i> Age <span style="float: right;">☰</span></th>
+                <th><i style="font-style: normal; margin-right: 5px;">#</i> Annual Income (k$) <span style="float: right;">☰</span></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="chart-cell">
+                    <div class="bar-placeholder"></div>
+                    <div class="income-range" style="justify-content: center;">1 <span style="margin: 0 5px;">-</span> 200</div>
+                </td>
+                <td class="chart-cell gender-stats">
+                    Female <strong>56%</strong><br>
+                    Male <strong>44%</strong>
+                </td>
+                <td class="chart-cell">
+                    <div class="annual-income-chart-container" style="height: 50px;">
+                        <div class="income-bar" style="height: 30%;"></div>
+                        <div class="income-bar" style="height: 50%;"></div>
+                        <div class="income-bar" style="height: 60%;"></div>
+                        <div class="income-bar" style="height: 45%;"></div>
+                        <div class="income-bar" style="height: 35%;"></div>
+                        <div class="income-bar" style="height: 20%;"></div>
+                        <div class="income-bar" style="height: 15%;"></div>
+                        <div class="income-bar" style="height: 10%;"></div>
+                    </div>
+                    <div class="income-range">18 <span>70</span></div>
+                </td>
+                <td class="chart-cell">
+                    <div class="annual-income-chart-container" style="height: 50px;">
+                        <div class="income-bar" style="height: 30%;"></div>
+                        <div class="income-bar" style="height: 40%;"></div>
+                        <div class="income-bar" style="height: 60%;"></div>
+                        <div class="income-bar" style="height: 50%;"></div>
+                        <div class="income-bar" style="height: 40%;"></div>
+                        <div class="income-bar" style="height: 70%;"></div>
+                    </div>
+                    <div class="income-range">15 <span>137</span></div>
+                </td>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>Male</td>
+                <td>19</td>
+                <td>15</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Male</td>
+                <td>21</td>
+                <td>15</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>Female</td>
+                <td>20</td>
+                <td>16</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>Female</td>
+                <td>23</td>
+                <td>16</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>Female</td>
+                <td>31</td>
+                <td>17</td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td>Female</td>
+                <td>22</td>
+                <td>17</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
